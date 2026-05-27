@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Portfolio | Reels, Design, 3D & Event Content</title>
+  <meta name="description" content="Premium creative portfolio showcasing social media, graphic design, 3D work, reels, event coverage, branding, and personal showreel." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050a1a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(42, 231, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(255, 30, 138, 0.18), transparent 28%),
+        radial-gradient(circle at 50% 80%, rgba(255, 106, 0, 0.16), transparent 30%);
+      z-index: -2;
+      animation: bgMove 12s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(42,231,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42,231,255,0.04) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -1;
+      mask-image: radial-gradient(circle, black 25%, transparent 85%);
+    }
+
+    @keyframes bgMove {
+      from { transform: scale(1); filter: hue-rotate(0deg); }
+      to { transform: scale(1.1); filter: hue-rotate(25deg); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      background: rgba(5, 10, 26, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(42, 231, 255, 0.15);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #2ae7ff, #ff1e8a, #ff6a00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      color: #c8d5ff;
+    }
+
+    .nav-links a:hover {
+      color: #2ae7ff;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 110px 7% 70px;
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 16px;
+      border: 1px solid rgba(42, 231, 255, 0.35);
+      border-radius: 999px;
+      color: #2ae7ff;
+      background: rgba(42, 231, 255, 0.08);
+      margin-bottom: 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 95px);
+      line-height: 0.95;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #2ae7ff, #ff1e8a, #ff6a00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #c8d5ff;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      color: #050a1a;
+      background: linear-gradient(90deg, #2ae7ff, #ff1e8a);
+      box-shadow: 0 0 28px rgba(42, 231, 255, 0.35);
+    }
+
+    .btn-secondary {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 30px rgba(255, 30, 138, 0.4);
+    }
+
+    .hero-card {
+      min-height: 520px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      border: 1px solid rgba(42, 231, 255, 0.25);
+      box-shadow: 0 0 60px rgba(42, 231, 255, 0.16);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-card video,
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      opacity: 0.85;
+    }
+
+    .upload-box {
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      right: 22px;
+      z-index: 2;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(5, 10, 26, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(15px);
+      text-align: center;
+    }
+
+    .upload-label {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(42, 231, 255, 0.14);
+      border: 1px solid rgba(42, 231, 255, 0.3);
+      cursor: pointer;
+      color: #2ae7ff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .section-title {
+      margin-bottom: 42px;
+      max-width: 850px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1;
+      margin-bottom: 16px;
+      letter-spacing: -2px;
+    }
+
+    .section-title p {
+      color: #c8d5ff;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(11, 22, 48, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 26px;
+      padding: 22px;
+      min-height: 220px;
+      transition: 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(42,231,255,0.2), transparent 40%, rgba(255,30,138,0.18));
+      opacity: 0;
+      transition: 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) rotateX(4deg) rotateY(-4deg);
+      border-color: rgba(42, 231, 255, 0.6);
+      box-shadow: 0 0 35px rgba(42, 231, 255, 0.18);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card h3,
+    .card p,
+    .card label,
+    .card .tag {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #b7c4ee;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #050a1a;
+      font-weight: 800;
+      background: linear-gradient(90deg, #2ae7ff, #f9bd07);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .media-card {
+      height: 360px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      position: relative;
+      transition: 0.35s ease;
+    }
+
+    .media-card img,
+    .media-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-card .placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #8fa2da;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .media-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(5,10,26,0.95));
+    }
+
+    .media-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px rgba(255, 30, 138, 0.28);
+    }
+
+    .reel-strip {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .reel-card {
+      flex: 0 0 250px;
+      height: 450px;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #111a33;
+      border: 1px solid rgba(255,255,255,0.16);
+      position: relative;
+      scroll-snap-align: start;
+      box-shadow: inset 0 0 0 8px rgba(255,255,255,0.04);
+    }
+
+    .reel-card video,
+    .reel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-card label {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      text-align: center;
+      background: rgba(5,10,26,0.78);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .profile-panel {
+      min-height: 500px;
+      border-radius: 34px;
+      background: rgba(11, 22, 48, 0.74);
+      border: 1px solid rgba(42, 231, 255, 0.22);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-panel img,
+    .profile-panel video {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 20px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .editable {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      padding: 13px 15px;
+      border-radius: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    textarea.editable {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(42, 231, 255, 0.1);
+      border: 1px solid rgba(42, 231, 255, 0.25);
+      color: #d9f9ff;
+      font-weight: 700;
+      transition: 0.3s ease;
+    }
+
+    .skill:hover {
+      background: rgba(255, 30, 138, 0.16);
+      transform: translateY(-4px);
+    }
+
+    .timeline {
+      border-left: 2px solid rgba(42,231,255,0.35);
+      padding-left: 28px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(11,22,48,0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 15px;
+      height: 15px;
+      position: absolute;
+      left: -37px;
+      top: 30px;
+      background: #2ae7ff;
+      border-radius: 50%;
+      box-shadow: 0 0 18px #2ae7ff;
+    }
+
+    .contact-box {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(11,22,48,0.78);
+      border: 1px solid rgba(42,231,255,0.24);
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: 0 0 60px rgba(42,231,255,0.12);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: 0.9s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 28px 7%;
+      color: #8fa2da;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar {
+        padding: 15px 5%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 95px 5% 55px;
+      }
+
+      .grid,
+      .media-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo" contenteditable="true">YOUR NAME / BRAND</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#reels">Reels</a>
+      <a href="#graphics">Graphics</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="reveal">
+      <span class="eyebrow">Creative Portfolio</span>
+      <h1><span class="gradient-text" contenteditable="true">Content That Moves</span><br />Brands, Events & Audiences</h1>
+      <p contenteditable="true">Reels | Social Media | Graphic Design | 3D Visuals | Event Content | Branding | Showreels</p>
+      <div class="button-row">
+        <a class="btn btn-primary" href="#work">View My Work</a>
+        <a class="btn btn-secondary" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <img id="heroPreview" alt="Hero preview" />
+      <div class="upload-box">
+        <h3>Your Best First Impression</h3>
+        <p style="color:#b7c4ee;margin-top:6px;">Upload your hero video, brand image, profile visual, or showreel cover.</p>
+        <label class="upload-label" for="heroUpload">Choose File</label>
+        <input id="heroUpload" type="file" accept="image/*,video/*" onchange="previewFile(event, 'heroPreview')" />
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title reveal">
+      <span class="eyebrow">About Me</span>
+      <h2>About the Creative Behind the Work</h2>
+      <p>A sharp introduction that tells clients who you are, what you create, and why your work stands out.</p>
+    </div>
+
+    <div class="about-layout">
+      <div class="profile-panel reveal">
+        <img id="profilePreview" alt="Profile preview" />
+        <label class="upload-label" for="profileUpload">Upload Profile Image</label>
+        <input id="profileUpload" type="file" accept="image/*,video/*" onchange="previewFile(event, 'profilePreview')" />
+      </div>
+
+      <div class="profile-panel reveal">
+        <input class="editable" value="Your Name" />
+        <input class="editable" value="Creative Designer | Reels | Social Media | 3D Visuals | Events" />
+        <input class="editable" value="Mumbai, India" />
+        <textarea class="editable">Hi, I create scroll-stopping content for brands, events and digital audiences. My work covers social media creatives, reels, graphic design, 3D visuals, branding, event coverage and cinematic showreels.</textarea>
+        <div class="skill-cloud">
+          <span class="skill">Social Media</span>
+          <span class="skill">Graphic Design</span>
+          <span class="skill">3D Design</span>
+          <span class="skill">Reel Editing</span>
+          <span class="skill">Branding</span>
+          <span class="skill">Event Coverage</span>
+          <span class="skill">Creative Direction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-title reveal">
+      <span class="eyebrow">My Work</span>
+      <h2>One Portfolio. Every Creative Format.</h2>
+      <p>Explore selected work across reels, social media, graphics, 3D, events, branding and campaign content.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal"><h3>Social Media Work</h3><p>Posts, campaign designs, thumbnails, carousels and platform creatives.</p><span class="tag">Upload Ready</span></div>
+      <div class="card reveal"><h3>Graphic Design</h3><p>Posters, logo concepts, banners, pitch deck slides and brand layouts.</p><span class="tag">Visual Grid</span></div>
+      <div class="card reveal"><h3>3D Work</h3><p>3D visuals, product looks, title cards, event graphics and experiments.</p><span class="tag">3D Style</span></div>
+      <div class="card reveal"><h3>Reels</h3><p>Vertical videos, transitions, BTS edits, celebrity moments and sports edits.</p><span class="tag">Phone Mockup</span></div>
+      <div class="card reveal"><h3>Showreel</h3><p>Your best work combined into one cinematic personal showreel.</p><span class="tag">Video Feature</span></div>
+      <div class="card reveal"><h3>Event Videos</h3><p>Event coverage, highlights, recap videos and on-ground content.</p><span class="tag">Timeline</span></div>
+      <div class="card reveal"><h3>Branding Images</h3><p>Logo, color palette, typography, identity system and brand boards.</p><span class="tag">Brand Kit</span></div>
+      <div class="card reveal"><h3>Campaign Work</h3><p>Complete campaign concepts, launch creatives and performance content.</p><span class="tag">Case Study</span></div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="section-title reveal">
+      <span class="eyebrow">Social Media Work</span>
+      <h2>Social Media That Stops the Scroll</h2>
+      <p>A showcase of posts, thumbnails, campaigns, carousels, decks and digital-first content built for attention.</p>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-card reveal"><div class="placeholder" id="social1">Upload Social Creative 1</div><div class="media-overlay"><label class="upload-label" for="socialUpload1">Choose File</label><input id="socialUpload1" type="file" accept="image/*,video/*" onchange="previewFile(event, 'social1')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="social2">Upload Social Creative 2</div><div class="media-overlay"><label class="upload-label" for="socialUpload2">Choose File</label><input id="socialUpload2" type="file" accept="image/*,video/*" onchange="previewFile(event, 'social2')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="social3">Upload Social Creative 3</div><div class="media-overlay"><label class="upload-label" for="socialUpload3">Choose File</label><input id="socialUpload3" type="file" accept="image/*,video/*" onchange="previewFile(event, 'social3')" /></div></div>
+    </div>
+  </section>
+
+  <section id="reels">
+    <div class="section-title reveal">
+      <span class="eyebrow">Reels & Videos</span>
+      <h2>Reels Built for Energy, Impact & Retention</h2>
+      <p>Vertical video work across events, BTS, sports edits, brand reels, creator content and high-energy highlights.</p>
+    </div>
+
+    <div class="reel-strip reveal">
+      <div class="reel-card"><div class="placeholder" id="reel1">Upload Reel 1</div><label class="upload-label" for="reelUpload1">Upload Reel</label><input id="reelUpload1" type="file" accept="image/*,video/*" onchange="previewFile(event, 'reel1')" /></div>
+      <div class="reel-card"><div class="placeholder" id="reel2">Upload Reel 2</div><label class="upload-label" for="reelUpload2">Upload Reel</label><input id="reelUpload2" type="file" accept="image/*,video/*" onchange="previewFile(event, 'reel2')" /></div>
+      <div class="reel-card"><div class="placeholder" id="reel3">Upload Reel 3</div><label class="upload-label" for="reelUpload3">Upload Reel</label><input id="reelUpload3" type="file" accept="image/*,video/*" onchange="previewFile(event, 'reel3')" /></div>
+      <div class="reel-card"><div class="placeholder" id="reel4">Upload Reel 4</div><label class="upload-label" for="reelUpload4">Upload Reel</label><input id="reelUpload4" type="file" accept="image/*,video/*" onchange="previewFile(event, 'reel4')" /></div>
+      <div class="reel-card"><div class="placeholder" id="reel5">Upload Reel 5</div><label class="upload-label" for="reelUpload5">Upload Reel</label><input id="reelUpload5" type="file" accept="image/*,video/*" onchange="previewFile(event, 'reel5')" /></div>
+    </div>
+  </section>
+
+  <section id="graphics">
+    <div class="section-title reveal">
+      <span class="eyebrow">Graphics + 3D</span>
+      <h2>Graphics, Branding, 3D & Deck Design</h2>
+      <p>Premium visual work including posters, identity systems, 3D renders, pitch decks, thumbnails and event creatives.</p>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-card reveal"><div class="placeholder" id="graphic1">Upload Graphic / 3D Work 1</div><div class="media-overlay"><label class="upload-label" for="graphicUpload1">Choose File</label><input id="graphicUpload1" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic1')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="graphic2">Upload Graphic / 3D Work 2</div><div class="media-overlay"><label class="upload-label" for="graphicUpload2">Choose File</label><input id="graphicUpload2" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic2')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="graphic3">Upload Graphic / 3D Work 3</div><div class="media-overlay"><label class="upload-label" for="graphicUpload3">Choose File</label><input id="graphicUpload3" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic3')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="graphic4">Upload Branding Image 1</div><div class="media-overlay"><label class="upload-label" for="graphicUpload4">Choose File</label><input id="graphicUpload4" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic4')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="graphic5">Upload Branding Image 2</div><div class="media-overlay"><label class="upload-label" for="graphicUpload5">Choose File</label><input id="graphicUpload5" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic5')" /></div></div>
+      <div class="media-card reveal"><div class="placeholder" id="graphic6">Upload Deck / Poster</div><div class="media-overlay"><label class="upload-label" for="graphicUpload6">Choose File</label><input id="graphicUpload6" type="file" accept="image/*,video/*" onchange="previewFile(event, 'graphic6')" /></div></div>
+    </div>
+  </section>
+
+  <section id="showreel">
+    <div class="section-title reveal">
+      <span class="eyebrow">Personal Showreel</span>
+      <h2>Personal Showreel: The Work in Motion</h2>
+      <p>A cinematic cut of your strongest creative work, event coverage, reels, graphics, branding and 3D visuals.</p>
+    </div>
+
+    <div class="media-card reveal" style="height:560px;max-width:1000px;margin:auto;">
+      <div class="placeholder" id="showreelPreview">Upload Main Personal Showreel</div>
+      <div class="media-overlay">
+        <h3 style="margin-bottom:10px;">Personal Creative Showreel</h3>
+        <label class="upload-label" for="showreelUpload">Upload Showreel</label>
+        <input id="showreelUpload" type="file" accept="image/*,video/*" onchange="previewFile(event, 'showreelPreview')" />
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="section-title reveal">
+      <span class="eyebrow">Events Attended</span>
+      <h2>Events Covered, Created & Captured</h2>
+      <p>A timeline of events where you created content, captured moments, edited reels, designed creatives or managed coverage.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <h3 contenteditable="true">Event Name 1</h3>
+        <p contenteditable="true" style="color:#b7c4ee;margin:10px 0;">Role: Content Creator / Social Media / Designer</p>
+        <p contenteditable="true">Add short details about what you handled: reels, event coverage, graphics, celebrity content, BTS, highlights or branding.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <h3 contenteditable="true">Event Name 2</h3>
+        <p contenteditable="true" style="color:#b7c4ee;margin:10px 0;">Role: Video Editor / Event Coverage</p>
+        <p contenteditable="true">Add short details about the event and your creative contribution.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <h3 contenteditable="true">Event Name 3</h3>
+        <p contenteditable="true" style="color:#b7c4ee;margin:10px 0;">Role: Branding / Social Media</p>
+        <p contenteditable="true">Add photos, videos and event highlights in the sections above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box reveal">
+      <div class="section-title" style="margin-bottom:10px;">
+        <span class="eyebrow">Contact</span>
+        <h2>Let’s Create Something Worth Watching</h2>
+        <p>For collaborations, event content, social media creatives, reels, branding, 3D visuals or showreel work — reach out here.</p>
+      </div>
+
+      <div class="contact-grid">
+        <input class="editable" placeholder="Your Name" />
+        <input class="editable" placeholder="Email" />
+        <input class="editable" placeholder="Phone" />
+        <input class="editable" placeholder="Instagram Link" />
+        <input class="editable" placeholder="LinkedIn Link" />
+        <input class="editable" placeholder="YouTube Link" />
+        <input class="editable full" placeholder="Google Drive / Portfolio Link" />
+        <textarea class="editable full" placeholder="Message"></textarea>
+      </div>
+
+      <div class="button-row" style="margin-top:18px;">
+        <button class="btn btn-primary" onclick="alert('Connect this button to your email or form service later.')">Send Message</button>
+        <button class="btn btn-secondary" onclick="window.print()">Download / Print Portfolio</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p contenteditable="true">© 2026 Your Name / Brand. Creative Portfolio.</p>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+      revealElements.forEach((element, index) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const revealPoint = 120;
+
+        if (elementTop < windowHeight - revealPoint) {
+          setTimeout(() => {
+            element.classList.add('active');
+          }, index * 45);
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    function previewFile(event, targetId) {
+      const file = event.target.files[0];
+      const target = document.getElementById(targetId);
+      if (!file || !target) return;
+
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith('video/');
+
+      if (isVideo) {
+        target.outerHTML = `<video id="${targetId}" src="${url}" autoplay muted loop playsinline></video>`;
+      } else {
+        target.outerHTML = `<img id="${targetId}" src="${url}" alt="Uploaded preview" />`;
+      }
+    }
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateY = ((x / rect.width) - 0.5) * 10;
+        const rotateX = ((y / rect.height) - 0.5) * -10;
+        card.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
